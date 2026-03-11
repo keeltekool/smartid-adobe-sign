@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart-ID for Adobe Sign — Legally Binding Signatures in the Baltics</title>
+  <meta name="description" content="Sign documents in Adobe Sign with Smart-ID. Legally binding signatures for Estonia, Latvia, and Lithuania. EU-wide legal validity under eIDAS.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Smart-ID for Adobe Sign — Legally Binding Signatures in the Baltics">
+  <meta property="og:description" content="Your Baltic team can sign documents in Adobe Sign with full legal validity — using Smart-ID, the digital identity they already have.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Roboto + Roboto Slab (matches live Smart-ID site) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700;800;900&family=Roboto+Slab:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-teal': '#00B5AC',
+            'brand-navy': '#103A61',
+            'brand-text': '#222222',
+            'brand-light-teal': '#DDF0F0',
+            'brand-mint': '#F0FAFA',
+            'brand-gray': '#f4f4f4',
+            'adobe-red': '#EB1000',
+            'adobe-sign-purple': '#584CCC',
+          },
+          fontFamily: {
+            'roboto': ['Roboto', 'Arial', 'sans-serif'],
+            'slab': ['"Roboto Slab"', 'Georgia', 'serif'],
+          },
+          maxWidth: {
+            'container': '1140px',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── CSS Custom Properties (from Elementor kit post-97499.css) ── */
+    :root {
+      --color-primary: #00B5AC;
+      --color-secondary: #DDF0F0;
+      --color-text: #222222;
+      --color-accent: #103A61;
+      --color-mint: #F0FAFA;
+      --color-adobe-red: #EC1C24;
+    }
+
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── Pill buttons (exact match: Elementor kit) ── */
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 28px;
+      border-radius: 100px;
+      padding: 12px 28px;
+      display: inline-block;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary:hover { background-color: var(--color-primary); }
+
+    .btn-white {
+      background-color: #fff;
+      color: var(--color-accent);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 28px;
+      border-radius: 100px;
+      padding: 12px 28px;
+      display: inline-block;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-white:hover { background-color: var(--color-primary); color: #fff; }
+
+    .btn-outline {
+      border: 2px solid var(--color-accent);
+      color: var(--color-accent);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 28px;
+      border-radius: 100px;
+      padding: 10px 28px;
+      display: inline-block;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      background: transparent;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background-color: var(--color-accent); color: #fff; }
+
+    .btn-outline-white {
+      border: 2px solid rgba(255,255,255,0.6);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 28px;
+      border-radius: 100px;
+      padding: 10px 28px;
+      display: inline-block;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      background: transparent;
+      cursor: pointer;
+    }
+    .btn-outline-white:hover { background-color: #fff; color: var(--color-accent); border-color: #fff; }
+
+    /* ── Smooth scroll ── */
+    html { scroll-behavior: smooth; }
+
+    /* ── Step connector line ── */
+    .step-item { position: relative; }
+    .step-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(50% + 28px);
+      width: calc(100% - 56px);
+      height: 2px;
+      background: var(--color-secondary);
+    }
+    @media (max-width: 767px) {
+      .step-item:not(:last-child)::after { display: none; }
+    }
+
+    /* ── Fade-in on scroll ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════════════════════
+       HEADER — Fixed, white bg, Smart-ID teal logo + nav
+       ════════════════════════════════════════════════════════════ -->
+  <header class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-sm z-50">
+    <div class="max-w-container mx-auto px-5 flex items-center justify-between h-16 md:h-20">
+      <!-- Smart-ID Logo (teal) -->
+      <a href="#" class="flex-shrink-0">
+        <svg class="h-9 md:h-10 w-auto" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" viewBox="0 0 240 186">
+          <path fill="#00B5AC" fill-rule="evenodd" d="M226.249,185.373 L226.248,180.535 C231.294,179.466 233.770,175.663 233.770,169.742 L233.770,169.383 C233.770,162.527 230.633,158.385 223.104,158.385 L219.653,158.385 L219.653,180.876 L219.654,180.876 L219.655,185.553 L213.693,185.553 L213.693,153.708 L223.418,153.708 C234.578,153.708 239.999,160.031 239.999,169.296 L239.999,169.697 C239.999,178.115 235.506,184.309 226.249,185.373 ZM194.730,153.708 L200.736,153.708 L200.736,185.553 L194.730,185.553 L194.730,153.708 ZM174.559,168.719 L186.570,168.719 L186.570,173.306 L174.559,173.306 L174.559,168.719 ZM153.913,103.932 C152.898,103.932 151.898,103.468 151.252,102.595 C150.174,101.138 150.487,99.087 151.954,98.014 C164.976,88.495 172.751,73.235 172.751,57.193 C172.751,29.269 149.890,6.551 121.792,6.551 C119.314,6.551 116.833,6.731 114.385,7.086 L114.387,78.699 C114.387,80.509 112.911,81.975 111.090,81.975 C109.268,81.975 107.792,80.509 107.792,78.699 L107.790,4.327 C107.790,2.766 108.899,1.421 110.440,1.115 C114.163,0.373 117.982,-0.002 121.792,-0.002 C153.528,-0.002 179.346,25.655 179.346,57.193 C179.346,75.310 170.567,92.544 155.863,103.293 C155.275,103.725 154.590,103.932 153.913,103.932 ZM132.498,40.004 C130.203,40.004 128.342,38.154 128.342,35.873 C128.342,33.592 130.203,31.742 132.498,31.742 C134.794,31.742 136.655,33.592 136.655,35.873 C136.655,38.154 134.794,40.004 132.498,40.004 ZM70.835,57.193 C70.835,85.115 93.694,107.834 121.792,107.834 C124.277,107.834 126.759,107.653 129.201,107.302 L129.199,60.323 C129.199,58.513 130.676,57.046 132.496,57.046 C134.318,57.046 135.794,58.513 135.794,60.323 L135.796,110.060 C135.796,111.622 134.687,112.967 133.147,113.275 C129.436,114.013 125.615,114.387 121.792,114.387 C90.059,114.387 64.240,88.730 64.240,57.193 C64.240,39.081 73.026,21.849 87.741,11.098 C89.206,10.027 91.272,10.340 92.349,11.798 C93.428,13.256 93.112,15.307 91.647,16.380 C78.616,25.900 70.835,41.158 70.835,57.193 ZM68.353,185.553 L62.392,185.553 L62.392,161.500 L52.848,185.553 L50.920,185.553 L41.194,161.500 L41.194,185.553 L35.817,185.553 L35.817,153.708 L43.794,153.708 L52.219,175.443 L60.467,153.708 L68.353,153.708 L68.353,185.553 ZM13.220,166.623 C20.750,167.647 24.648,169.787 24.648,176.156 C24.648,181.676 19.943,185.999 12.861,185.999 C4.122,185.999 0.448,181.676 -0.001,175.666 L5.736,175.666 C6.139,178.871 7.438,181.544 12.861,181.544 C16.402,181.544 18.911,179.584 18.911,176.643 C18.911,173.706 17.433,172.592 12.234,171.746 C4.570,170.720 0.940,168.405 0.940,162.436 C0.940,157.226 5.422,153.307 12.099,153.307 C19.002,153.307 23.125,156.425 23.753,162.527 L18.284,162.527 C17.701,159.186 15.775,157.762 12.099,157.762 C8.469,157.762 6.587,159.499 6.587,161.946 C6.587,164.532 7.663,165.823 13.220,166.623 ZM97.138,153.708 L107.714,185.553 L101.530,185.553 L98.747,176.870 L91.938,176.870 L93.407,172.283 L97.277,172.283 L92.880,158.563 L84.231,185.553 L78.627,185.553 L89.339,153.708 L97.138,153.708 ZM140.707,163.060 L140.707,163.241 C140.707,168.228 137.571,170.765 133.582,171.791 L142.590,185.553 L136.137,185.553 L127.756,172.679 L127.756,168.451 L128.742,168.451 C132.731,168.451 134.838,166.756 134.838,163.373 L134.838,163.195 C134.838,159.541 132.551,158.295 128.742,158.295 L123.946,158.295 L123.946,185.553 L117.985,185.553 L117.985,153.708 L128.742,153.708 C135.778,153.708 140.707,156.558 140.707,163.060 ZM173.388,158.385 L164.470,158.385 L164.470,185.553 L158.464,185.553 L158.464,158.385 L149.545,158.385 L149.545,153.708 L173.388,153.708 L173.388,158.385 Z"/>
+        </svg>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 font-roboto text-[15px] font-medium text-brand-navy">
+        <a href="#how-it-works" class="hover:text-brand-teal transition-colors">How It Works</a>
+        <a href="#benefits" class="hover:text-brand-teal transition-colors">Benefits</a>
+        <a href="#use-cases" class="hover:text-brand-teal transition-colors">Use Cases</a>
+        <a href="#pricing" class="hover:text-brand-teal transition-colors">Pricing</a>
+        <a href="#contact" class="btn-primary" style="font-size:14px;padding:8px 20px;">Contact Us</a>
+      </nav>
+
+      <!-- Mobile Hamburger -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-brand-navy" aria-label="Toggle menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-5 pb-4">
+      <a href="#how-it-works" class="block py-2.5 text-brand-navy font-medium text-[15px] border-b border-gray-50">How It Works</a>
+      <a href="#benefits" class="block py-2.5 text-brand-navy font-medium text-[15px] border-b border-gray-50">Benefits</a>
+      <a href="#use-cases" class="block py-2.5 text-brand-navy font-medium text-[15px] border-b border-gray-50">Use Cases</a>
+      <a href="#pricing" class="block py-2.5 text-brand-navy font-medium text-[15px] border-b border-gray-50">Pricing</a>
+      <a href="#contact" class="block py-2.5 text-brand-teal font-bold text-[15px]">Contact Us</a>
+    </div>
+  </header>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       ANNOUNCEMENT BAR — Teal (matches Smart-ID site)
+       ════════════════════════════════════════════════════════════ -->
+  <div class="bg-brand-teal text-white text-center text-sm py-2.5 mt-16 md:mt-20">
+    <span class="inline-flex items-center gap-2">
+      <!-- Adobe Sign icon (inline, small) -->
+      <svg class="w-4 h-4 rounded-sm" viewBox="0 0 56 54"><rect fill="#584CCC" width="56" height="54" rx="9.914"/><path fill="#fff" d="M45.042,31.162c-1.112-1.2-3.24-1.8-6.324-1.8a33.4,33.4,0,0,0-5.109.443,25.326,25.326,0,0,1-2.942-3.434,31.406,31.406,0,0,1-1.842-2.861c1.086-3.419,1.967-6.195,1.967-8.252,0-2.526-1.331-5.227-4.14-5.227a4.519,4.519,0,0,0-3.068,1.678c-1.2,2.058,0,6,1.911,10.309C24.829,24,24.1,25.923,23.214,28.059a53.99,53.99,0,0,1-2.578,5.354c-2.865,1.153-8.955,3.951-9.535,7.043a2.617,2.617,0,0,0,.833,2.462,3.628,3.628,0,0,0,2.482.886c3.668,0,7.325-5.079,9.788-9.45,1.4-.476,2.828-.908,4.249-1.284,1.559-.413,3.066-.751,4.487-1,3.884,3.389,7.337,3.9,9.066,3.9,2.378,0,3.267-1.031,3.591-1.9A2.905,2.905,0,0,0,45.042,31.162Z"/></svg>
+      Legally binding digital signatures for Adobe Sign in the Baltics
+    </span>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 1: HERO — Light background (Smart-ID style)
+       ════════════════════════════════════════════════════════════ -->
+  <section class="bg-brand-mint pt-10 md:pt-16 pb-14 md:pb-20" style="background: linear-gradient(180deg, #F0FAFA 0%, #DDF0F0 100%);">
+    <div class="max-w-container mx-auto px-5">
+      <div class="grid lg:grid-cols-5 gap-12 items-center">
+        <!-- Left content (3 cols) -->
+        <div class="lg:col-span-3">
+          <!-- Partnership badge with Adobe + Smart-ID logos -->
+          <div class="inline-flex items-center gap-3 bg-white rounded-full px-4 py-2 shadow-sm mb-8">
+            <!-- Smart-ID icon (small circle) -->
+            <svg class="h-5 w-auto" viewBox="0 0 240 186"><path fill="#00B5AC" fill-rule="evenodd" d="M153.913,103.932 C152.898,103.932 151.898,103.468 151.252,102.595 C150.174,101.138 150.487,99.087 151.954,98.014 C164.976,88.495 172.751,73.235 172.751,57.193 C172.751,29.269 149.890,6.551 121.792,6.551 C119.314,6.551 116.833,6.731 114.385,7.086 L114.387,78.699 C114.387,80.509 112.911,81.975 111.090,81.975 C109.268,81.975 107.792,80.509 107.792,78.699 L107.790,4.327 C107.790,2.766 108.899,1.421 110.440,1.115 C114.163,0.373 117.982,-0.002 121.792,-0.002 C153.528,-0.002 179.346,25.655 179.346,57.193 C179.346,75.310 170.567,92.544 155.863,103.293 C155.275,103.725 154.590,103.932 153.913,103.932 ZM132.498,40.004 C130.203,40.004 128.342,38.154 128.342,35.873 C128.342,33.592 130.203,31.742 132.498,31.742 C134.794,31.742 136.655,33.592 136.655,35.873 C136.655,38.154 134.794,40.004 132.498,40.004 ZM70.835,57.193 C70.835,85.115 93.694,107.834 121.792,107.834 C124.277,107.834 126.759,107.653 129.201,107.302 L129.199,60.323 C129.199,58.513 130.676,57.046 132.496,57.046 C134.318,57.046 135.794,58.513 135.794,60.323 L135.796,110.060 C135.796,111.622 134.687,112.967 133.147,113.275 C129.436,114.013 125.615,114.387 121.792,114.387 C90.059,114.387 64.240,88.730 64.240,57.193 C64.240,39.081 73.026,21.849 87.741,11.098 C89.206,10.027 91.272,10.340 92.349,11.798 C93.428,13.256 93.112,15.307 91.647,16.380 C78.616,25.900 70.835,41.158 70.835,57.193 Z"/></svg>
+            <span class="text-brand-text/30 text-lg font-light">+</span>
+            <!-- Adobe Sign icon -->
+            <svg class="h-6 w-auto rounded" viewBox="0 0 56 54"><rect fill="#584CCC" width="56" height="54" rx="9.914"/><path fill="#fff" d="M45.042,31.162c-1.112-1.2-3.24-1.8-6.324-1.8a33.4,33.4,0,0,0-5.109.443,25.326,25.326,0,0,1-2.942-3.434,31.406,31.406,0,0,1-1.842-2.861c1.086-3.419,1.967-6.195,1.967-8.252,0-2.526-1.331-5.227-4.14-5.227a4.519,4.519,0,0,0-3.068,1.678c-1.2,2.058,0,6,1.911,10.309C24.829,24,24.1,25.923,23.214,28.059a53.99,53.99,0,0,1-2.578,5.354c-2.865,1.153-8.955,3.951-9.535,7.043a2.617,2.617,0,0,0,.833,2.462,3.628,3.628,0,0,0,2.482.886c3.668,0,7.325-5.079,9.788-9.45,1.4-.476,2.828-.908,4.249-1.284,1.559-.413,3.066-.751,4.487-1,3.884,3.389,7.337,3.9,9.066,3.9,2.378,0,3.267-1.031,3.591-1.9A2.905,2.905,0,0,0,45.042,31.162Z"/></svg>
+            <span class="text-xs text-brand-text/60 font-medium">Official Adobe Sign Partner</span>
+          </div>
+
+          <h1 class="font-roboto text-4xl md:text-5xl lg:text-[3.5rem] font-bold text-brand-navy leading-tight mb-6">
+            Legally Binding Signatures in Adobe&nbsp;Sign — for the Baltics
+          </h1>
+          <p class="text-lg md:text-xl text-brand-text/70 leading-relaxed mb-10 max-w-2xl">
+            Your employees and partners in Estonia, Latvia, and Lithuania can sign documents in Adobe Sign with full legal validity — using Smart-ID, the digital identity they already have.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mb-6">
+            <a href="#contact" class="btn-primary">Get Started</a>
+            <a href="#how-it-works" class="btn-outline">See How It Works</a>
+          </div>
+
+          <!-- Feature bullets like Smart-ID+ page -->
+          <ul class="space-y-2 mt-8">
+            <li class="flex items-center gap-2 text-[15px] text-brand-text/70">
+              <span class="text-brand-teal font-bold">+</span> Qualified signatures — legally equal to handwritten across the EU
+            </li>
+            <li class="flex items-center gap-2 text-[15px] text-brand-text/70">
+              <span class="text-brand-teal font-bold">+</span> No integration work — we handle the entire setup
+            </li>
+            <li class="flex items-center gap-2 text-[15px] text-brand-text/70">
+              <span class="text-brand-teal font-bold">+</span> Live within hours — same-day activation
+            </li>
+            <li class="flex items-center gap-2 text-[15px] text-brand-text/70">
+              <span class="text-brand-teal font-bold">+</span> From &euro;0.02 per signature — no per-user fees
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right side: Co-branding visual (2 cols) -->
+        <div class="lg:col-span-2 hidden lg:flex flex-col items-center justify-center">
+          <div class="relative bg-white rounded-3xl shadow-lg p-10 text-center">
+            <!-- Adobe Sign icon large -->
+            <svg class="w-20 h-auto mx-auto mb-6 rounded-xl shadow-sm" viewBox="0 0 56 54"><rect fill="#584CCC" width="56" height="54" rx="9.914"/><path fill="#fff" d="M45.042,31.162c-1.112-1.2-3.24-1.8-6.324-1.8a33.4,33.4,0,0,0-5.109.443,25.326,25.326,0,0,1-2.942-3.434,31.406,31.406,0,0,1-1.842-2.861c1.086-3.419,1.967-6.195,1.967-8.252,0-2.526-1.331-5.227-4.14-5.227a4.519,4.519,0,0,0-3.068,1.678c-1.2,2.058,0,6,1.911,10.309C24.829,24,24.1,25.923,23.214,28.059a53.99,53.99,0,0,1-2.578,5.354c-2.865,1.153-8.955,3.951-9.535,7.043a2.617,2.617,0,0,0,.833,2.462,3.628,3.628,0,0,0,2.482.886c3.668,0,7.325-5.079,9.788-9.45,1.4-.476,2.828-.908,4.249-1.284,1.559-.413,3.066-.751,4.487-1,3.884,3.389,7.337,3.9,9.066,3.9,2.378,0,3.267-1.031,3.591-1.9A2.905,2.905,0,0,0,45.042,31.162Z"/></svg>
+            <p class="text-sm font-bold text-brand-navy mb-1">Adobe Acrobat Sign</p>
+            <p class="text-xs text-brand-text/50 mb-6">Document Signing Platform</p>
+
+            <!-- Connector -->
+            <div class="flex items-center justify-center gap-3 mb-6">
+              <div class="h-px w-8 bg-brand-teal/30"></div>
+              <div class="w-8 h-8 rounded-full bg-brand-teal/10 flex items-center justify-center">
+                <svg class="w-4 h-4 text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <div class="h-px w-8 bg-brand-teal/30"></div>
+            </div>
+
+            <!-- Smart-ID icon -->
+            <svg class="h-12 w-auto mx-auto mb-4" viewBox="0 0 240 186"><path fill="#00B5AC" fill-rule="evenodd" d="M153.913,103.932 C152.898,103.932 151.898,103.468 151.252,102.595 C150.174,101.138 150.487,99.087 151.954,98.014 C164.976,88.495 172.751,73.235 172.751,57.193 C172.751,29.269 149.890,6.551 121.792,6.551 C119.314,6.551 116.833,6.731 114.385,7.086 L114.387,78.699 C114.387,80.509 112.911,81.975 111.090,81.975 C109.268,81.975 107.792,80.509 107.792,78.699 L107.790,4.327 C107.790,2.766 108.899,1.421 110.440,1.115 C114.163,0.373 117.982,-0.002 121.792,-0.002 C153.528,-0.002 179.346,25.655 179.346,57.193 C179.346,75.310 170.567,92.544 155.863,103.293 C155.275,103.725 154.590,103.932 153.913,103.932 ZM132.498,40.004 C130.203,40.004 128.342,38.154 128.342,35.873 C128.342,33.592 130.203,31.742 132.498,31.742 C134.794,31.742 136.655,33.592 136.655,35.873 C136.655,38.154 134.794,40.004 132.498,40.004 ZM70.835,57.193 C70.835,85.115 93.694,107.834 121.792,107.834 C124.277,107.834 126.759,107.653 129.201,107.302 L129.199,60.323 C129.199,58.513 130.676,57.046 132.496,57.046 C134.318,57.046 135.794,58.513 135.794,60.323 L135.796,110.060 C135.796,111.622 134.687,112.967 133.147,113.275 C129.436,114.013 125.615,114.387 121.792,114.387 C90.059,114.387 64.240,88.730 64.240,57.193 C64.240,39.081 73.026,21.849 87.741,11.098 C89.206,10.027 91.272,10.340 92.349,11.798 C93.428,13.256 93.112,15.307 91.647,16.380 C78.616,25.900 70.835,41.158 70.835,57.193 Z"/></svg>
+            <p class="text-sm font-bold text-brand-navy mb-1">Smart-ID</p>
+            <p class="text-xs text-brand-text/50 mb-6">Baltic Digital Identity</p>
+
+            <!-- Result -->
+            <div class="bg-brand-mint rounded-xl p-4">
+              <p class="text-xs font-bold text-brand-teal uppercase tracking-wider mb-1">Result</p>
+              <p class="text-sm font-bold text-brand-navy">QES in PAdES format</p>
+              <p class="text-xs text-brand-text/50">EU-wide legal validity</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust stats bar — separate white section -->
+  <section class="bg-white py-8 border-b border-gray-100">
+    <div class="max-w-container mx-auto px-5 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6">
+      <div class="text-center">
+        <span class="block text-3xl md:text-4xl font-bold text-brand-navy">3.3M+</span>
+        <span class="text-sm text-brand-text/50 mt-1 block">Smart-ID Users</span>
+      </div>
+      <div class="text-center">
+        <span class="block text-3xl md:text-4xl font-bold text-brand-navy">3</span>
+        <span class="text-sm text-brand-text/50 mt-1 block">Baltic Countries</span>
+      </div>
+      <div class="text-center">
+        <span class="block text-3xl md:text-4xl font-bold text-brand-teal">eIDAS</span>
+        <span class="text-sm text-brand-text/50 mt-1 block">EU-Wide Legal Validity</span>
+      </div>
+      <div class="text-center">
+        <span class="block text-3xl md:text-4xl font-bold text-brand-navy">24h</span>
+        <span class="text-sm text-brand-text/50 mt-1 block">Same-Day Setup</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 2: THE PROBLEM — White background
+       ════════════════════════════════════════════════════════════ -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="max-w-container mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-10 fade-up">
+        <h2 class="font-roboto text-3xl md:text-4xl font-extrabold text-brand-navy mb-4">
+          The Gap in Your Adobe Sign Workflow
+        </h2>
+        <p class="text-lg text-brand-text/70">
+          Adobe Sign works globally — but legally binding signatures <strong class="text-brand-navy font-bold">in the Baltics</strong> need Smart-ID.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 fade-up">
+        <!-- Problem 1 -->
+        <div class="bg-brand-mint rounded-xl p-8">
+          <div class="w-12 h-12 rounded-full bg-brand-teal/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#00B5AC" stroke-width="2" stroke-linecap="round">
+              <path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-roboto text-xl font-bold text-brand-navy mb-3">Your Signatures May Not Hold Up</h3>
+          <p class="text-[15px] text-brand-text/80 leading-relaxed">
+            Standard Adobe Sign signatures are Advanced Electronic Signatures (AES) — but in the Baltics, only <strong>Qualified Electronic Signatures</strong> carry the same legal weight as handwritten. Without QES, your contracts are on shaky legal ground under eIDAS.
+          </p>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="bg-brand-mint rounded-xl p-8">
+          <div class="w-12 h-12 rounded-full bg-brand-teal/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#00B5AC" stroke-width="2" stroke-linecap="round">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+          </div>
+          <h3 class="font-roboto text-xl font-bold text-brand-navy mb-3">3.3M Users Left Out</h3>
+          <p class="text-[15px] text-brand-text/80 leading-relaxed">
+            Over 3.3 million people across Estonia, Latvia, and Lithuania use Smart-ID daily — but without a Baltic trust service provider in Adobe Sign, they can't create qualified signatures. Your team is forced into workarounds: separate tools, wet signatures, delays.
+          </p>
+        </div>
+
+        <!-- Problem 3 -->
+        <div class="bg-brand-mint rounded-xl p-8">
+          <div class="w-12 h-12 rounded-full bg-brand-teal/10 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="#00B5AC" stroke-width="2" stroke-linecap="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+            </svg>
+          </div>
+          <h3 class="font-roboto text-xl font-bold text-brand-navy mb-3">Two Tools Instead of One</h3>
+          <p class="text-[15px] text-brand-text/80 leading-relaxed">
+            Many companies run Adobe Sign globally but use separate local tools for Baltic signing — thinking PDF signatures aren't valid there. They are. PAdES is fully legal under eIDAS. You shouldn't need two platforms when one can do it all.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 3: HOW IT WORKS — Mint background (#F0FAFA)
+       ════════════════════════════════════════════════════════════ -->
+  <section id="how-it-works" class="py-16 md:py-20 bg-brand-mint">
+    <div class="max-w-container mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-12 fade-up">
+        <h2 class="font-roboto text-3xl md:text-4xl font-extrabold text-brand-navy mb-4">
+          How Signing Works
+        </h2>
+        <p class="text-lg text-brand-text/70">
+          Five simple steps. No integration required from your side.
+        </p>
+      </div>
+
+      <!-- 5-step flow -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-4 fade-up">
+        <div class="step-item text-center">
+          <div class="w-14 h-14 rounded-full bg-brand-navy text-white font-bold text-xl flex items-center justify-center mx-auto mb-4">1</div>
+          <h3 class="font-roboto text-[15px] font-bold text-brand-navy mb-2">Open Document</h3>
+          <p class="text-sm text-brand-text/70">Your signer opens the document in Adobe Sign</p>
+        </div>
+        <div class="step-item text-center">
+          <div class="w-14 h-14 rounded-full bg-brand-navy text-white font-bold text-xl flex items-center justify-center mx-auto mb-4">2</div>
+          <h3 class="font-roboto text-[15px] font-bold text-brand-navy mb-2">Select Smart-ID</h3>
+          <p class="text-sm text-brand-text/70">They choose Smart-ID as the signing method</p>
+        </div>
+        <div class="step-item text-center">
+          <div class="w-14 h-14 rounded-full bg-brand-navy text-white font-bold text-xl flex items-center justify-center mx-auto mb-4">3</div>
+          <h3 class="font-roboto text-[15px] font-bold text-brand-navy mb-2">Enter ID Code</h3>
+          <p class="text-sm text-brand-text/70">They enter their national ID code</p>
+        </div>
+        <div class="step-item text-center">
+          <div class="w-14 h-14 rounded-full bg-brand-teal text-white font-bold text-xl flex items-center justify-center mx-auto mb-4">4</div>
+          <h3 class="font-roboto text-[15px] font-bold text-brand-navy mb-2">Confirm with PIN2</h3>
+          <p class="text-sm text-brand-text/70">They confirm on their phone with Smart-ID PIN2</p>
+        </div>
+        <div class="step-item text-center">
+          <div class="w-14 h-14 rounded-full bg-brand-navy text-white font-bold text-xl flex items-center justify-center mx-auto mb-4">5</div>
+          <h3 class="font-roboto text-[15px] font-bold text-brand-navy mb-2">Done</h3>
+          <p class="text-sm text-brand-text/70">Legally binding signature — valid across the entire EU</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-12 fade-up">
+        <p class="inline-flex items-center gap-2 text-sm font-medium text-brand-teal bg-white rounded-full px-5 py-2.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+          The entire process takes under 30 seconds
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 4: KEY BENEFITS — White background
+       ════════════════════════════════════════════════════════════ -->
+  <section id="benefits" class="py-16 md:py-20 bg-white">
+    <div class="max-w-container mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-10 fade-up">
+        <h2 class="font-roboto text-3xl md:text-4xl font-extrabold text-brand-navy mb-4">
+          Why Smart-ID for Adobe Sign
+        </h2>
+        <p class="text-lg text-brand-text/70">
+          The only way to get qualified electronic signatures from Baltic users inside Adobe Sign.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 fade-up">
+        <!-- Benefit 1: QES -->
+        <div class="bg-white border border-gray-100 rounded-2xl p-8 hover:shadow-lg transition-shadow">
+          <div class="w-14 h-14 rounded-xl bg-brand-teal/10 flex items-center justify-center mb-5">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#00B5AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <h3 class="font-roboto text-lg font-bold text-brand-navy mb-2">Legally Equal to Handwritten</h3>
+          <p class="text-[15px] text-brand-text/70 leading-relaxed">
+            Every signature carries the same legal weight as a pen-on-paper signature — recognized in all 27 EU member states under the eIDAS regulation.
+          </p>
+        </div>
+
+        <!-- Benefit 2: 3.3M Users -->
+        <div class="bg-white border border-gray-100 rounded-2xl p-8 hover:shadow-lg transition-shadow">
+          <div class="w-14 h-14 rounded-xl bg-brand-teal/10 flex items-center justify-center mb-5">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#00B5AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+          </div>
+          <h3 class="font-roboto text-lg font-bold text-brand-navy mb-2">Your Signers Already Have It</h3>
+          <p class="text-[15px] text-brand-text/70 leading-relaxed">
+            3.3 million people in the Baltics already use Smart-ID on their phones. No registration, no extra apps, no credentials to manage — they're ready to sign today.
+          </p>
+        </div>
+
+        <!-- Benefit 3: No Integration -->
+        <div class="bg-white border border-gray-100 rounded-2xl p-8 hover:shadow-lg transition-shadow">
+          <div class="w-14 h-14 rounded-xl bg-brand-teal/10 flex items-center justify-center mb-5">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#00B5AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <h3 class="font-roboto text-lg font-bold text-brand-navy mb-2">Zero Integration Work</h3>
+          <p class="text-[15px] text-brand-text/70 leading-relaxed">
+            No API work, no SDK, no changes to your systems. We configure everything on our side — you just share your Adobe Account ID and you're live.
+          </p>
+        </div>
+
+        <!-- Benefit 4: Inside Adobe Sign -->
+        <div class="bg-white border border-gray-100 rounded-2xl p-8 hover:shadow-lg transition-shadow">
+          <div class="w-14 h-14 rounded-xl bg-brand-teal/10 flex items-center justify-center mb-5">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#00B5AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><path d="M8 21h8M12 17v4"/>
+            </svg>
+          </div>
+          <h3 class="font-roboto text-lg font-bold text-brand-navy mb-2">Built Into Adobe Sign</h3>
+          <p class="text-[15px] text-brand-text/70 leading-relaxed">
+            Signing happens inside the Adobe Sign interface your team already knows. No separate tools, no redirects. Signers pick Smart-ID from a dropdown and sign.
+          </p>
+        </div>
+
+        <!-- Benefit 5: Low Cost -->
+        <div class="bg-white border border-gray-100 rounded-2xl p-8 hover:shadow-lg transition-shadow">
+          <div class="w-14 h-14 rounded-xl bg-brand-teal/10 flex items-center justify-center mb-5">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#00B5AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+            </svg>
+          </div>
+          <h3 class="font-roboto text-lg font-bold text-brand-navy mb-2">From &euro;0.02 per Signature</h3>
+          <p class="text-[15px] text-brand-text/70 leading-relaxed">
+            Pay per signature, not per user. Standard rate is &euro;0.10 — high-volume plans go as low as &euro;0.02. Adobe doesn't charge anything extra for the connection.
+          </p>
+        </div>
+
+        <!-- Benefit 6: Same-Day Setup -->
+        <div class="bg-white border border-gray-100 rounded-2xl p-8 hover:shadow-lg transition-shadow">
+          <div class="w-14 h-14 rounded-xl bg-brand-teal/10 flex items-center justify-center mb-5">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#00B5AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <h3 class="font-roboto text-lg font-bold text-brand-navy mb-2">Same-Day Activation</h3>
+          <p class="text-[15px] text-brand-text/70 leading-relaxed">
+            No months-long procurement process. Sign the service agreement, share your Adobe Account ID, and we activate the connection the same day. You can be signing by tomorrow.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 5: USE CASES — Light teal background (#DDF0F0)
+       ════════════════════════════════════════════════════════════ -->
+  <section id="use-cases" class="py-16 md:py-20 bg-brand-light-teal">
+    <div class="max-w-container mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-10 fade-up">
+        <h2 class="font-roboto text-3xl md:text-4xl font-extrabold text-brand-navy mb-4">
+          Built for Enterprise
+        </h2>
+        <p class="text-lg text-brand-text/70">
+          If you have people signing documents in the Baltics, here's what changes.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 fade-up">
+        <!-- Use Case 1: HR & Onboarding -->
+        <div class="bg-white rounded-2xl p-8 md:p-10">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-brand-navy/5 flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#103A61" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <h3 class="font-roboto text-xl font-bold text-brand-navy">Hire and Onboard Faster</h3>
+          </div>
+          <p class="text-[15px] text-brand-text/70 leading-relaxed mb-4">
+            Your new Baltic hire gets an employment contract in Adobe Sign — through Workday, SAP, or email. They open it, confirm with Smart-ID, and they're signed before lunch. No printing, no scanning, no delays.
+          </p>
+          <p class="text-sm text-brand-teal font-semibold">New hires sign on day one</p>
+        </div>
+
+        <!-- Use Case 2: Cross-Border Operations -->
+        <div class="bg-white rounded-2xl p-8 md:p-10">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-brand-navy/5 flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#103A61" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            </div>
+            <h3 class="font-roboto text-xl font-bold text-brand-navy">Sign Across Borders</h3>
+          </div>
+          <p class="text-[15px] text-brand-text/70 leading-relaxed mb-4">
+            Your team in Tallinn, partner in Riga, client in Vilnius — all sign the same document with Smart-ID. One method, three countries, full legal validity everywhere under eIDAS.
+          </p>
+          <p class="text-sm text-brand-teal font-semibold">Same legal weight in all three Baltic states</p>
+        </div>
+
+        <!-- Use Case 3: Sales & Legal -->
+        <div class="bg-white rounded-2xl p-8 md:p-10">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-brand-navy/5 flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#103A61" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+            </div>
+            <h3 class="font-roboto text-xl font-bold text-brand-navy">Close Deals That Stick</h3>
+          </div>
+          <p class="text-[15px] text-brand-text/70 leading-relaxed mb-4">
+            Send an NDA or service agreement from Salesforce or Adobe Sign. Your Baltic counterpart signs with Smart-ID in seconds. The signature is qualified — it holds up in any EU court.
+          </p>
+          <p class="text-sm text-brand-teal font-semibold">Every contract is legally enforceable</p>
+        </div>
+
+        <!-- Use Case 4: Compliance & Regulated Industries -->
+        <div class="bg-white rounded-2xl p-8 md:p-10">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-brand-navy/5 flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#103A61" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="font-roboto text-xl font-bold text-brand-navy">Stay Compliant, Automatically</h3>
+          </div>
+          <p class="text-[15px] text-brand-text/70 leading-relaxed mb-4">
+            When your industry demands qualified signatures — insurance, energy, finance — Smart-ID delivers the highest eIDAS level. Full audit trail, non-repudiation, and timestamping built in.
+          </p>
+          <p class="text-sm text-brand-teal font-semibold">Audit-ready without extra tools</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 6: INTEGRATION ECOSYSTEM — White background
+       ════════════════════════════════════════════════════════════ -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="max-w-container mx-auto px-5">
+      <div class="text-center max-w-3xl mx-auto mb-10 fade-up">
+        <h2 class="font-roboto text-3xl md:text-4xl font-extrabold text-brand-navy mb-4">
+          Works Where You Already Work
+        </h2>
+        <p class="text-lg text-brand-text/70">
+          Adobe Sign connects with the tools your team already uses. Smart-ID signing works across all of them — no extra setup per platform.
+        </p>
+      </div>
+
+      <!-- Platform logos -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 mb-12 fade-up">
+        <div class="bg-brand-mint rounded-xl p-6 flex flex-col items-center justify-center min-h-[120px]">
+          <img src="assets/svg/microsoft-logo.svg" alt="Microsoft 365" class="h-10 mb-3">
+          <p class="text-xs text-brand-text/60 font-medium">Microsoft 365</p>
+        </div>
+        <div class="bg-brand-mint rounded-xl p-6 flex flex-col items-center justify-center min-h-[120px]">
+          <img src="assets/svg/salesforce-logo.svg" alt="Salesforce" class="h-8 mb-3">
+          <p class="text-xs text-brand-text/60 font-medium">Salesforce</p>
+        </div>
+        <div class="bg-brand-mint rounded-xl p-6 flex flex-col items-center justify-center min-h-[120px]">
+          <img src="assets/svg/workday-logo.svg" alt="Workday" class="h-8 mb-3">
+          <p class="text-xs text-brand-text/60 font-medium">Workday</p>
+        </div>
+        <div class="bg-brand-mint rounded-xl p-6 flex flex-col items-center justify-center min-h-[120px]">
+          <img src="assets/svg/sap-logo.svg" alt="SAP" class="h-10 mb-3">
+          <p class="text-xs text-brand-text/60 font-medium">SAP</p>
+        </div>
+        <div class="bg-brand-mint rounded-xl p-6 flex flex-col items-center justify-center min-h-[120px] col-span-2 sm:col-span-1">
+          <img src="assets/svg/servicenow-logo.svg" alt="ServiceNow" class="h-8 mb-3">
+          <p class="text-xs text-brand-text/60 font-medium">ServiceNow</p>
+        </div>
+      </div>
+
+      <div class="text-center fade-up">
+        <p class="text-brand-text/60 text-sm">
+          Already using Adobe Sign with one of these platforms? <a href="#contact" class="text-brand-teal font-medium hover:underline">Let's add legally binding signatures.</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 7: GET STARTED + PRICING — Mint background (#F0FAFA)
+       ════════════════════════════════════════════════════════════ -->
+  <section id="pricing" class="py-16 md:py-20 bg-brand-mint">
+    <div class="max-w-container mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-10 fade-up">
+        <h2 class="font-roboto text-3xl md:text-4xl font-extrabold text-brand-navy mb-4">
+          Get Started in Three Steps
+        </h2>
+        <p class="text-lg text-brand-text/70">
+          From first conversation to live signing in as little as one day.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-10 items-start fade-up">
+        <!-- Steps (3 cols) -->
+        <div class="lg:col-span-3 space-y-6">
+          <div class="flex gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-navy text-white font-bold text-lg flex items-center justify-center">1</div>
+            <div>
+              <h3 class="font-roboto text-lg font-bold text-brand-navy mb-1">Have an Adobe Sign license</h3>
+              <p class="text-[15px] text-brand-text/70 leading-relaxed">Any Adobe Sign tier works. If your organisation already uses Adobe Sign, you're ready.</p>
+            </div>
+          </div>
+          <div class="flex gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-navy text-white font-bold text-lg flex items-center justify-center">2</div>
+            <div>
+              <h3 class="font-roboto text-lg font-bold text-brand-navy mb-1">Sign a Smart-ID service agreement</h3>
+              <p class="text-[15px] text-brand-text/70 leading-relaxed">A standard agreement with SK ID Solutions. Quick and straightforward — no custom contracts needed.</p>
+            </div>
+          </div>
+          <div class="flex gap-5">
+            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-teal text-white font-bold text-lg flex items-center justify-center">3</div>
+            <div>
+              <h3 class="font-roboto text-lg font-bold text-brand-navy mb-1">Send your Adobe Account ID</h3>
+              <p class="text-[15px] text-brand-text/70 leading-relaxed">We configure the connection the same day. Your signers can immediately choose Smart-ID when signing — no IT work on your side.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing card (2 cols) -->
+        <div class="lg:col-span-2">
+          <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+            <h3 class="font-roboto text-lg font-bold text-brand-navy mb-6">Pricing</h3>
+
+            <div class="mb-6 pb-6 border-b border-gray-100">
+              <div class="flex items-baseline gap-1 mb-1">
+                <span class="text-3xl font-bold text-brand-navy">&euro;0.10</span>
+                <span class="text-sm text-brand-text/50">/ signature</span>
+              </div>
+              <p class="text-sm text-brand-text/60 mb-2">Standard pricing</p>
+              <p class="text-xs text-brand-text/50">Minimum &euro;55/month (covers up to 550 signatures).</p>
+            </div>
+
+            <div class="mb-6">
+              <div class="flex items-baseline gap-1 mb-1">
+                <span class="text-3xl font-bold text-brand-teal">from &euro;0.02</span>
+                <span class="text-sm text-brand-text/50">/ signature</span>
+              </div>
+              <p class="text-sm text-brand-text/60 mb-2">Volume pricing</p>
+              <p class="text-xs text-brand-text/50">Higher volumes unlock lower per-signature rates.</p>
+            </div>
+
+            <div class="bg-brand-mint rounded-lg p-4 text-xs text-brand-text/60 leading-relaxed mb-6">
+              <strong class="text-brand-navy">How billing works:</strong> You pay Adobe for the platform and SK for the signing service. Adobe doesn't charge anything extra for the connection.
+            </div>
+
+            <a href="#contact" class="btn-primary w-full text-center block">Contact for Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 8: COMPETITIVE EDGE — White background
+       ════════════════════════════════════════════════════════════ -->
+  <section class="py-16 md:py-20 bg-white">
+    <div class="max-w-container mx-auto px-5">
+      <div class="text-center max-w-3xl mx-auto mb-10 fade-up">
+        <h2 class="font-roboto text-3xl md:text-4xl font-extrabold text-brand-navy mb-4">
+          The Only Baltic QES Provider in Adobe Sign
+        </h2>
+        <p class="text-lg text-brand-text/70">
+          Other signing providers in Adobe Sign cover other parts of Europe. None of them support Smart-ID or Baltic digital identities.
+        </p>
+      </div>
+
+      <!-- Comparison table -->
+      <div class="overflow-x-auto fade-up">
+        <table class="w-full max-w-3xl mx-auto text-left">
+          <thead>
+            <tr class="border-b-2 border-brand-navy">
+              <th class="py-4 pr-4 font-roboto text-sm font-bold text-brand-navy">Capability</th>
+              <th class="py-4 px-4 font-roboto text-sm font-bold text-brand-teal text-center">SK (Smart-ID)</th>
+              <th class="py-4 pl-4 font-roboto text-sm font-bold text-brand-text/40 text-center">Other Providers</th>
+            </tr>
+          </thead>
+          <tbody class="text-[15px]">
+            <tr class="border-b border-gray-100">
+              <td class="py-4 pr-4 text-brand-text/80">Smart-ID support</td>
+              <td class="py-4 px-4 text-center">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-teal/10">
+                  <svg class="w-4 h-4 text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+              </td>
+              <td class="py-4 pl-4 text-center">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-red-50">
+                  <svg class="w-4 h-4 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </span>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100">
+              <td class="py-4 pr-4 text-brand-text/80">Qualified Electronic Signatures (QES)</td>
+              <td class="py-4 px-4 text-center">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-teal/10">
+                  <svg class="w-4 h-4 text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+              </td>
+              <td class="py-4 pl-4 text-center">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-teal/10">
+                  <svg class="w-4 h-4 text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100">
+              <td class="py-4 pr-4 text-brand-text/80">Coverage: Estonia, Latvia, Lithuania</td>
+              <td class="py-4 px-4 text-center">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-teal/10">
+                  <svg class="w-4 h-4 text-brand-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+              </td>
+              <td class="py-4 pl-4 text-center">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-red-50">
+                  <svg class="w-4 h-4 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </span>
+              </td>
+            </tr>
+            <tr class="border-b border-gray-100">
+              <td class="py-4 pr-4 text-brand-text/80">Price per signature</td>
+              <td class="py-4 px-4 text-center font-bold text-brand-teal">&euro;0.02–0.10</td>
+              <td class="py-4 pl-4 text-center text-brand-text/40">&euro;1–5</td>
+            </tr>
+            <tr class="border-b border-gray-100">
+              <td class="py-4 pr-4 text-brand-text/80">Setup time</td>
+              <td class="py-4 px-4 text-center font-bold text-brand-teal">Same day</td>
+              <td class="py-4 pl-4 text-center text-brand-text/40">Weeks–months</td>
+            </tr>
+            <tr>
+              <td class="py-4 pr-4 text-brand-text/80">Integration work required</td>
+              <td class="py-4 px-4 text-center font-bold text-brand-teal">None</td>
+              <td class="py-4 pl-4 text-center text-brand-text/40">Varies</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="text-center mt-10 fade-up">
+        <a href="#contact" class="btn-primary">Get Started Today</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       SECTION 9: CONTACT / CTA — Navy background
+       ════════════════════════════════════════════════════════════ -->
+  <section id="contact" class="py-14 md:py-18 bg-brand-navy">
+    <div class="max-w-container mx-auto px-5 text-center">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="font-roboto text-3xl md:text-4xl font-extrabold text-white mb-5">
+          Ready to Sign Legally in the Baltics?
+        </h2>
+        <p class="text-lg text-white/70 leading-relaxed mb-8">
+          Tell us about your use case and we'll show you how it works. From first conversation to live signing — typically within a day.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4 mb-8">
+          <a href="mailto:info@sk.ee?subject=Adobe%20Sign%20%2B%20Smart-ID%20Inquiry" class="btn-white">
+            Request a Demo
+          </a>
+          <a href="mailto:info@sk.ee?subject=Adobe%20Sign%20%2B%20Smart-ID%20Inquiry" class="btn-outline-white">
+            Contact Sales
+          </a>
+        </div>
+
+        <div class="pt-8 border-t border-white/10">
+          <p class="text-white/50 text-sm mb-1">SK ID Solutions AS</p>
+          <a href="mailto:info@sk.ee" class="text-brand-teal font-medium hover:underline">info@sk.ee</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════════ -->
+  <footer class="bg-brand-navy border-t border-white/5 py-6">
+    <div class="max-w-container mx-auto px-5">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Logo (white) -->
+        <a href="#" class="flex-shrink-0">
+          <svg class="h-8 w-auto opacity-50 hover:opacity-80 transition-opacity" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" viewBox="0 0 240 186">
+            <path fill="#ffffff" fill-rule="evenodd" d="M226.249,185.373 L226.248,180.535 C231.294,179.466 233.770,175.663 233.770,169.742 L233.770,169.383 C233.770,162.527 230.633,158.385 223.104,158.385 L219.653,158.385 L219.653,180.876 L219.654,180.876 L219.655,185.553 L213.693,185.553 L213.693,153.708 L223.418,153.708 C234.578,153.708 239.999,160.031 239.999,169.296 L239.999,169.697 C239.999,178.115 235.506,184.309 226.249,185.373 ZM194.730,153.708 L200.736,153.708 L200.736,185.553 L194.730,185.553 L194.730,153.708 ZM174.559,168.719 L186.570,168.719 L186.570,173.306 L174.559,173.306 L174.559,168.719 ZM153.913,103.932 C152.898,103.932 151.898,103.468 151.252,102.595 C150.174,101.138 150.487,99.087 151.954,98.014 C164.976,88.495 172.751,73.235 172.751,57.193 C172.751,29.269 149.890,6.551 121.792,6.551 C119.314,6.551 116.833,6.731 114.385,7.086 L114.387,78.699 C114.387,80.509 112.911,81.975 111.090,81.975 C109.268,81.975 107.792,80.509 107.792,78.699 L107.790,4.327 C107.790,2.766 108.899,1.421 110.440,1.115 C114.163,0.373 117.982,-0.002 121.792,-0.002 C153.528,-0.002 179.346,25.655 179.346,57.193 C179.346,75.310 170.567,92.544 155.863,103.293 C155.275,103.725 154.590,103.932 153.913,103.932 ZM132.498,40.004 C130.203,40.004 128.342,38.154 128.342,35.873 C128.342,33.592 130.203,31.742 132.498,31.742 C134.794,31.742 136.655,33.592 136.655,35.873 C136.655,38.154 134.794,40.004 132.498,40.004 ZM70.835,57.193 C70.835,85.115 93.694,107.834 121.792,107.834 C124.277,107.834 126.759,107.653 129.201,107.302 L129.199,60.323 C129.199,58.513 130.676,57.046 132.496,57.046 C134.318,57.046 135.794,58.513 135.794,60.323 L135.796,110.060 C135.796,111.622 134.687,112.967 133.147,113.275 C129.436,114.013 125.615,114.387 121.792,114.387 C90.059,114.387 64.240,88.730 64.240,57.193 C64.240,39.081 73.026,21.849 87.741,11.098 C89.206,10.027 91.272,10.340 92.349,11.798 C93.428,13.256 93.112,15.307 91.647,16.380 C78.616,25.900 70.835,41.158 70.835,57.193 ZM68.353,185.553 L62.392,185.553 L62.392,161.500 L52.848,185.553 L50.920,185.553 L41.194,161.500 L41.194,185.553 L35.817,185.553 L35.817,153.708 L43.794,153.708 L52.219,175.443 L60.467,153.708 L68.353,153.708 L68.353,185.553 ZM13.220,166.623 C20.750,167.647 24.648,169.787 24.648,176.156 C24.648,181.676 19.943,185.999 12.861,185.999 C4.122,185.999 0.448,181.676 -0.001,175.666 L5.736,175.666 C6.139,178.871 7.438,181.544 12.861,181.544 C16.402,181.544 18.911,179.584 18.911,176.643 C18.911,173.706 17.433,172.592 12.234,171.746 C4.570,170.720 0.940,168.405 0.940,162.436 C0.940,157.226 5.422,153.307 12.099,153.307 C19.002,153.307 23.125,156.425 23.753,162.527 L18.284,162.527 C17.701,159.186 15.775,157.762 12.099,157.762 C8.469,157.762 6.587,159.499 6.587,161.946 C6.587,164.532 7.663,165.823 13.220,166.623 ZM97.138,153.708 L107.714,185.553 L101.530,185.553 L98.747,176.870 L91.938,176.870 L93.407,172.283 L97.277,172.283 L92.880,158.563 L84.231,185.553 L78.627,185.553 L89.339,153.708 L97.138,153.708 ZM140.707,163.060 L140.707,163.241 C140.707,168.228 137.571,170.765 133.582,171.791 L142.590,185.553 L136.137,185.553 L127.756,172.679 L127.756,168.451 L128.742,168.451 C132.731,168.451 134.838,166.756 134.838,163.373 L134.838,163.195 C134.838,159.541 132.551,158.295 128.742,158.295 L123.946,158.295 L123.946,185.553 L117.985,185.553 L117.985,153.708 L128.742,153.708 C135.778,153.708 140.707,156.558 140.707,163.060 ZM173.388,158.385 L164.470,158.385 L164.470,185.553 L158.464,185.553 L158.464,158.385 L149.545,158.385 L149.545,153.708 L173.388,153.708 L173.388,158.385 Z"/>
+          </svg>
+        </a>
+
+        <!-- Center: Adobe partnership -->
+        <div class="flex items-center gap-3">
+          <svg class="h-4 w-auto" viewBox="0 0 64.57 35"><path fill="#EB1000" d="M6.27,10.22h4.39l6.2,14.94h-4.64l-3.92-9.92-2.59,6.51h3.08l1.23,3.41H0l6.27-14.94ZM22.03,13.32c.45,0,.94.04,1.43.16v-3.7h3.88v14.72c-.89.4-2.81.89-4.73.89-3.48,0-6.47-1.98-6.47-5.93s2.88-6.13,5.89-6.13ZM22.52,22.19c.36,0,.65-.07.94-.16v-5.42c-.29-.11-.58-.16-.96-.16-1.27,0-2.45.94-2.45,2.92s1.2,2.81,2.47,2.81ZM34.25,13.32c3.23,0,5.98,2.18,5.98,6.02s-2.74,6.02-5.98,6.02-6-2.18-6-6.02,2.72-6.02,6-6.02ZM34.25,22.13c1.11,0,2.14-.89,2.14-2.79s-1.03-2.79-2.14-2.79-2.12.89-2.12,2.79.96,2.79,2.12,2.79ZM41.16,9.78h3.9v3.7c.47-.09.96-.16,1.45-.16,3.03,0,5.84,1.98,5.84,5.86,0,4.1-2.99,6.18-6.53,6.18-1.52,0-3.46-.31-4.66-.87v-14.72ZM45.91,22.17c1.34,0,2.56-.96,2.56-2.94,0-1.85-1.2-2.72-2.5-2.72-.36,0-.65.04-.91.16v5.35c.22.09.51.16.85.16ZM58.97,13.32c2.92,0,5.6,1.87,5.6,5.64,0,.51-.02,1-.09,1.49h-7.27c.4,1.32,1.56,1.94,3.01,1.94,1.18,0,2.27-.29,3.5-.82v2.97c-1.14.58-2.5.82-3.9.82-3.7,0-6.58-2.23-6.58-6.02s2.61-6.02,5.73-6.02ZM60.93,18.02c-.2-1.27-1.05-1.78-1.92-1.78s-1.58.54-1.87,1.78h3.79Z"/></svg>
+          <span class="text-white/30 text-xs">Official Adobe Sign Partner</span>
+        </div>
+
+        <!-- Legal -->
+        <p class="text-white/30 text-xs text-center md:text-right">
+          &copy; 2026 SK ID Solutions AS. All rights reserved.<br class="md:hidden">
+          <span class="hidden md:inline">&nbsp;&middot;&nbsp;</span>
+          Smart-ID is a registered trademark of SK ID Solutions AS.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+       SCRIPTS
+       ════════════════════════════════════════════════════════════ -->
+  <script>
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Smooth scroll with header offset + close mobile menu
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        var href = this.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        var target = document.querySelector(href);
+        if (target) {
+          var offset = 80;
+          window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+        }
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    // Fade-in on scroll (IntersectionObserver)
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(function(el) {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
